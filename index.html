@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="실제 주문 없이 가짜 주문으로 배달음식 주문 욕구를 해소하고 돈과 칼로리를 절약하는 서비스입니다.">
+  <title>가짜 배달 (Gajja Baedal) - 주문 욕구 해소용 가짜 주문 서비스</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-wrapper">
+    <!-- 1. 시작 화면 -->
+    <section id="screen-start" class="screen active">
+      <header class="app-header">
+        <h1 class="app-logo">🛵 가짜 배달</h1>
+      </header>
+      <div class="screen-content text-center">
+        <div class="hero-section">
+          <h2 class="main-title">오늘도 배달이 땡기시나요?</h2>
+          <p class="main-desc">실제 주문 없이<br>주문 욕구를 해소해보세요.</p>
+        </div>
+        <button id="btn-start-order" class="btn-primary" type="button">가짜 주문 시작</button>
+      </div>
+
+      <!-- 추가 기능: 절약 통계 화면 -->
+      <footer class="stats-footer">
+        <h3 class="stats-title">나의 절약 기록</h3>
+        <div class="stats-grid">
+          <div class="stats-card">
+            <span class="stats-label">절약 금액</span>
+            <span id="stat-money" class="stats-value">0원</span>
+          </div>
+          <div class="stats-card">
+            <span class="stats-label">절약 칼로리</span>
+            <span id="stat-calories" class="stats-value">0kcal</span>
+          </div>
+          <div class="stats-card">
+            <span class="stats-label">참은 주문</span>
+            <span id="stat-orders" class="stats-value">0회</span>
+          </div>
+        </div>
+        <button id="btn-reset-stats" class="btn-text" type="button">기록 초기화</button>
+      </footer>
+    </section>
+
+    <!-- 2. 음식 선택 화면 -->
+    <section id="screen-select" class="screen">
+      <header class="screen-header">
+        <button id="btn-select-back" class="btn-back" aria-label="이전 화면으로 이동">이전</button>
+        <h2 class="section-title">메뉴 선택</h2>
+        <div style="width: 24px;"></div> <!-- 정렬용 여백 -->
+      </header>
+      <div class="screen-content">
+        <p class="select-info">지금 먹고 싶은 배달 음식을 선택해 주세요.</p>
+        
+        <div class="food-grid">
+          <div class="food-card" data-food="치킨">
+            <span class="food-emoji">🍗</span>
+            <span class="food-name">치킨</span>
+          </div>
+          <div class="food-card" data-food="피자">
+            <span class="food-emoji">🍕</span>
+            <span class="food-name">피자</span>
+          </div>
+          <div class="food-card" data-food="햄버거">
+            <span class="food-emoji">🍔</span>
+            <span class="food-name">햄버거</span>
+          </div>
+          <div class="food-card" data-food="떡볶이">
+            <span class="food-emoji">🌶️</span>
+            <span class="food-name">떡볶이</span>
+          </div>
+          <div class="food-card" data-food="짜장면">
+            <span class="food-emoji">🥢</span>
+            <span class="food-name">짜장면</span>
+          </div>
+          <div class="food-card" data-food="족발">
+            <span class="food-emoji">🍖</span>
+            <span class="food-name">족발</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.5. 상세 메뉴 선택 화면 -->
+    <section id="screen-detail-select" class="screen">
+      <header class="screen-header">
+        <button id="btn-detail-back" class="btn-back" aria-label="이전 화면으로 이동">이전</button>
+        <h2 id="detail-section-title" class="section-title">상세 메뉴 선택</h2>
+        <div style="width: 24px;"></div> <!-- 정렬용 여백 -->
+      </header>
+      <div class="screen-content">
+        <p class="select-info">지금 가장 땡기는 상세 메뉴를 선택해 주세요.</p>
+        
+        <div id="detail-menu-grid" class="food-grid">
+          <!-- 스크립트에서 카테고리에 맞는 상세 메뉴들이 동적으로 채워집니다 -->
+        </div>
+      </div>
+      <div class="bottom-action">
+        <button id="btn-submit-order" class="btn-primary btn-disabled" type="button" disabled>주문하기</button>
+      </div>
+    </section>
+
+    <!-- 3 & 4. 주문 완료 및 조리중 화면 -->
+    <section id="screen-cooking" class="screen">
+      <div class="screen-content flex-center">
+        <div class="order-status-card">
+          <div class="order-number-badge">
+            주문번호 <span id="order-number">#A00000</span>
+          </div>
+          <h2 id="cooking-status-msg" class="status-msg">주문이 접수되었습니다.</h2>
+          
+          <div class="progress-container">
+            <div class="progress-track">
+              <div id="cooking-progress-bar" class="progress-bar-fill"></div>
+            </div>
+            <div class="progress-percentage"><span id="progress-percent-text">0</span>%</div>
+          </div>
+
+          <div class="step-indicators">
+            <div id="step-receipt" class="step-item active">
+              <div class="step-dot"></div>
+              <span>주문 접수</span>
+            </div>
+            <div id="step-cooking" class="step-item">
+              <div class="step-dot"></div>
+              <span>조리 시작</span>
+            </div>
+            <div id="step-pack" class="step-item">
+              <div class="step-dot"></div>
+              <span>포장중</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 배달중 화면 -->
+    <section id="screen-delivery" class="screen">
+      <div class="screen-content flex-center text-center">
+        <div class="delivery-status-card">
+          <h2 class="status-msg">배달원이 출발했습니다.</h2>
+          <p class="delivery-sub-msg">곧 도착합니다.</p>
+          
+          <div class="delivery-animation-area">
+            <div class="road-line"></div>
+            <div class="scooter-container">
+              <span class="scooter-emoji">🛵</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 배달 완료 화면 -->
+    <section id="screen-completed" class="screen">
+      <div class="screen-content flex-center text-center">
+        <div class="completed-card">
+          <div class="success-icon">🎉</div>
+          <h2 class="status-msg">배달이 완료되었습니다.</h2>
+          <p class="completed-sub-msg">잠시만 기다려주세요...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 핵심 메시지 화면 -->
+    <section id="screen-key-message" class="screen">
+      <div class="screen-content flex-center text-center">
+        <div class="key-message-card">
+          <div class="celebrate-emoji">🏆</div>
+          <h2 class="celebrate-title">축하합니다!</h2>
+          
+          <div class="savings-highlight">
+            <p class="highlight-main">방금 <strong id="key-message-food" class="color-primary">[음식명]</strong> 대신 <strong class="color-primary">25,000원</strong>을 아꼈습니다.</p>
+            <p class="highlight-sub">배달음식을 먹지 않아<br>약 <strong class="color-secondary-text">1,000kcal</strong>를 절약했습니다.</p>
+          </div>
+
+          <button id="btn-record-savings" class="btn-primary" type="button">오늘 절약 기록하기</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
